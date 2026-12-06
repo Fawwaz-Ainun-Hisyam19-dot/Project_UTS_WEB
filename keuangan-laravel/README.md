@@ -1,4 +1,29 @@
 # Catatan Keuangan (Laravel 10 + JWT Auth + File Upload & File Storage)
+![alt text](image.png)
+![alt text](image-1.png)
+![alt text](image-2.png)
+![alt text](image-3.png)
+![alt text](image-4.png)
+![alt text](image-5.png)
+![alt text](image-6.png)
+![alt text](image-7.png)
+![alt text](image-8.png)
+![alt text](image-9.png)
+![alt text](image-10.png)
+![alt text](image-11.png)
+![alt text](image-12.png)
+![alt text](image-13.png)
+![alt text](image-14.png)
+![alt text](image-15.png)
+![alt text](image-16.png)
+![alt text](image-17.png)
+![alt text](image-18.png)
+![alt text](image-19.png)
+![alt text](image-20.png)
+![alt text](image-21.png)
+![alt text](image-22.png)
+![alt text](image-23.png)
+![alt text](image-24.png)
 
 Aplikasi pencatat keuangan pribadi berbasis **Laravel 10** yang merupakan pengembangan lanjutan dari proyek UTS (`keuangan-mvc`), dengan mempertahankan konsep **MVC & REST API** serta menambahkan **Autentikasi JWT**, **File Upload**, dan **File Storage**.
 
@@ -121,3 +146,6 @@ Aplikasi pencatat keuangan pribadi berbasis **Laravel 10** yang merupakan pengem
    `![Postman JWT](docs/screenshots/postman-jwt-login.png)`
 4. **Postman — File Upload & File Storage (`POST /api/transaksi` / `POST /api/files/upload`)**
    `![Postman Upload](docs/screenshots/postman-file-upload.png)`
+
+
+[def]: image.png
