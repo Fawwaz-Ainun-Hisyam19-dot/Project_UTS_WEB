@@ -1,0 +1,466 @@
+{
+	"info": {
+		"_postman_id": "a7b8c9d0-1234-4567-89ab-keuangan0001",
+		"name": "Catatan Keuangan API (Laravel + JWT + File Storage)",
+		"description": "Koleksi Postman untuk tugas lanjutan Catatan Keuangan: Autentikasi JWT, CRUD API (Kategori, Dompet, Transaksi), File Upload, dan File Storage.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{jwt_token}}",
+				"type": "string"
+			}
+		]
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		},
+		{
+			"key": "jwt_token",
+			"value": "",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "1. Auth (JWT)",
+			"item": [
+				{
+					"name": "Register",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var json = pm.response.json();",
+									"if (json.data && json.data.access_token) {",
+									"    pm.collectionVariables.set('jwt_token', json.data.access_token);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": { "type": "noauth" },
+						"method": "POST",
+						"header": [{ "key": "Accept", "value": "application/json" }],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Mahasiswa UMM\",\n    \"email\": \"mahasiswa@umm.ac.id\",\n    \"password\": \"password123\",\n    \"password_confirmation\": \"password123\"\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/register",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "register"]
+						}
+					}
+				},
+				{
+					"name": "Login (Auto-save JWT Token)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var json = pm.response.json();",
+									"if (json.data && json.data.access_token) {",
+									"    pm.collectionVariables.set('jwt_token', json.data.access_token);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": { "type": "noauth" },
+						"method": "POST",
+						"header": [{ "key": "Accept", "value": "application/json" }],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"admin@keuangan.test\",\n    \"password\": \"password123\"\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/login",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "login"]
+						}
+					}
+				},
+				{
+					"name": "Me (Profil User JWT)",
+					"request": {
+						"method": "GET",
+						"header": [{ "key": "Accept", "value": "application/json" }],
+						"url": {
+							"raw": "{{base_url}}/api/auth/me",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "me"]
+						}
+					}
+				},
+				{
+					"name": "Refresh Token",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var json = pm.response.json();",
+									"if (json.data && json.data.access_token) {",
+									"    pm.collectionVariables.set('jwt_token', json.data.access_token);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [{ "key": "Accept", "value": "application/json" }],
+						"url": {
+							"raw": "{{base_url}}/api/auth/refresh",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "refresh"]
+						}
+					}
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"method": "POST",
+						"header": [{ "key": "Accept", "value": "application/json" }],
+						"url": {
+							"raw": "{{base_url}}/api/auth/logout",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "logout"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "2. Beranda",
+			"item": [
+				{
+					"name": "Ringkasan Beranda",
+					"request": {
+						"method": "GET",
+						"header": [{ "key": "Accept", "value": "application/json" }],
+						"url": {
+							"raw": "{{base_url}}/api/beranda?bulan=2026-12",
+							"host": ["{{base_url}}"],
+							"path": ["api", "beranda"],
+							"query": [{ "key": "bulan", "value": "2026-12" }]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "3. Kategori",
+			"item": [
+				{
+					"name": "Daftar Kategori",
+					"request": {
+						"method": "GET",
+						"header": [{ "key": "Accept", "value": "application/json" }],
+						"url": {
+							"raw": "{{base_url}}/api/kategori",
+							"host": ["{{base_url}}"],
+							"path": ["api", "kategori"]
+						}
+					}
+				},
+				{
+					"name": "Tambah Kategori",
+					"request": {
+						"method": "POST",
+						"header": [{ "key": "Accept", "value": "application/json" }],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nama\": \"Bonus\",\n    \"tipe\": \"pemasukan\"\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{base_url}}/api/kategori",
+							"host": ["{{base_url}}"],
+							"path": ["api", "kategori"]
+						}
+					}
+				},
+				{
+					"name": "Detail Kategori",
+					"request": {
+						"method": "GET",
+						"header": [{ "key": "Accept", "value": "application/json" }],
+						"url": {
+							"raw": "{{base_url}}/api/kategori/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "kategori", "1"]
+						}
+					}
+				},
+				{
+					"name": "Update Kategori",
+					"request": {
+						"method": "PUT",
+						"header": [{ "key": "Accept", "value": "application/json" }],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nama\": \"Bonus Tahunan\",\n    \"tipe\": \"pemasukan\"\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{base_url}}/api/kategori/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "kategori", "1"]
+						}
+					}
+				},
+				{
+					"name": "Hapus Kategori",
+					"request": {
+						"method": "DELETE",
+						"header": [{ "key": "Accept", "value": "application/json" }],
+						"url": {
+							"raw": "{{base_url}}/api/kategori/9",
+							"host": ["{{base_url}}"],
+							"path": ["api", "kategori", "9"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "4. Dompet",
+			"item": [
+				{
+					"name": "Daftar Dompet",
+					"request": {
+						"method": "GET",
+						"header": [{ "key": "Accept", "value": "application/json" }],
+						"url": {
+							"raw": "{{base_url}}/api/dompet",
+							"host": ["{{base_url}}"],
+							"path": ["api", "dompet"]
+						}
+					}
+				},
+				{
+					"name": "Tambah Dompet",
+					"request": {
+						"method": "POST",
+						"header": [{ "key": "Accept", "value": "application/json" }],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nama\": \"E-Wallet\",\n    \"saldo_awal\": 250000\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{base_url}}/api/dompet",
+							"host": ["{{base_url}}"],
+							"path": ["api", "dompet"]
+						}
+					}
+				},
+				{
+					"name": "Detail Dompet",
+					"request": {
+						"method": "GET",
+						"header": [{ "key": "Accept", "value": "application/json" }],
+						"url": {
+							"raw": "{{base_url}}/api/dompet/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "dompet", "1"]
+						}
+					}
+				},
+				{
+					"name": "Update Dompet",
+					"request": {
+						"method": "PUT",
+						"header": [{ "key": "Accept", "value": "application/json" }],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nama\": \"Dompet Utama\",\n    \"saldo_awal\": 500000\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{base_url}}/api/dompet/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "dompet", "1"]
+						}
+					}
+				},
+				{
+					"name": "Hapus Dompet",
+					"request": {
+						"method": "DELETE",
+						"header": [{ "key": "Accept", "value": "application/json" }],
+						"url": {
+							"raw": "{{base_url}}/api/dompet/3",
+							"host": ["{{base_url}}"],
+							"path": ["api", "dompet", "3"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "5. Transaksi (File Upload)",
+			"item": [
+				{
+					"name": "Daftar Transaksi",
+					"request": {
+						"method": "GET",
+						"header": [{ "key": "Accept", "value": "application/json" }],
+						"url": {
+							"raw": "{{base_url}}/api/transaksi",
+							"host": ["{{base_url}}"],
+							"path": ["api", "transaksi"]
+						}
+					}
+				},
+				{
+					"name": "Tambah Transaksi + Upload Bukti Struk",
+					"request": {
+						"method": "POST",
+						"header": [{ "key": "Accept", "value": "application/json" }],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{ "key": "kategori_id", "value": "4", "type": "text" },
+								{ "key": "dompet_id", "value": "1", "type": "text" },
+								{ "key": "nominal", "value": "35000", "type": "text" },
+								{ "key": "tanggal", "value": "2026-12-06", "type": "text" },
+								{ "key": "keterangan", "value": "Makan siang + struk", "type": "text" },
+								{ "key": "bukti_transaksi", "type": "file", "src": "" }
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/transaksi",
+							"host": ["{{base_url}}"],
+							"path": ["api", "transaksi"]
+						}
+					}
+				},
+				{
+					"name": "Detail Transaksi",
+					"request": {
+						"method": "GET",
+						"header": [{ "key": "Accept", "value": "application/json" }],
+						"url": {
+							"raw": "{{base_url}}/api/transaksi/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "transaksi", "1"]
+						}
+					}
+				},
+				{
+					"name": "Update Transaksi + Ganti Bukti Struk",
+					"request": {
+						"method": "POST",
+						"header": [{ "key": "Accept", "value": "application/json" }],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{ "key": "kategori_id", "value": "4", "type": "text" },
+								{ "key": "dompet_id", "value": "1", "type": "text" },
+								{ "key": "nominal", "value": "40000", "type": "text" },
+								{ "key": "tanggal", "value": "2026-12-06", "type": "text" },
+								{ "key": "keterangan", "value": "Makan siang (updated)", "type": "text" },
+								{ "key": "bukti_transaksi", "type": "file", "src": "" }
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/transaksi/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "transaksi", "1"]
+						}
+					}
+				},
+				{
+					"name": "Hapus Transaksi",
+					"request": {
+						"method": "DELETE",
+						"header": [{ "key": "Accept", "value": "application/json" }],
+						"url": {
+							"raw": "{{base_url}}/api/transaksi/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "transaksi", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "6. File Storage",
+			"item": [
+				{
+					"name": "Daftar File di Storage",
+					"request": {
+						"method": "GET",
+						"header": [{ "key": "Accept", "value": "application/json" }],
+						"url": {
+							"raw": "{{base_url}}/api/files",
+							"host": ["{{base_url}}"],
+							"path": ["api", "files"]
+						}
+					}
+				},
+				{
+					"name": "Upload File ke Storage",
+					"request": {
+						"method": "POST",
+						"header": [{ "key": "Accept", "value": "application/json" }],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{ "key": "file", "type": "file", "src": "" },
+								{ "key": "transaksi_id", "value": "", "type": "text", "description": "Opsional: ID transaksi untuk menempelkan file" }
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/files/upload",
+							"host": ["{{base_url}}"],
+							"path": ["api", "files", "upload"]
+						}
+					}
+				},
+				{
+					"name": "Download File dari Storage",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/files/download/nama_file.jpg",
+							"host": ["{{base_url}}"],
+							"path": ["api", "files", "download", "nama_file.jpg"]
+						}
+					}
+				},
+				{
+					"name": "Hapus File dari Storage",
+					"request": {
+						"method": "DELETE",
+						"header": [{ "key": "Accept", "value": "application/json" }],
+						"url": {
+							"raw": "{{base_url}}/api/files/nama_file.jpg",
+							"host": ["{{base_url}}"],
+							"path": ["api", "files", "nama_file.jpg"]
+						}
+					}
+				}
+			]
+		}
+	]
+}

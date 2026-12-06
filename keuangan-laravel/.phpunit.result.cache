@@ -1,0 +1,1 @@
+{"version":2,"defects":[],"times":{"Tests\\Feature\\KeuanganApiTest::test_unauthenticated_api_request_returns_401_json":0.168,"Tests\\Feature\\KeuanganApiTest::test_jwt_register_login_me_refresh_and_logout_flow":0.149,"Tests\\Feature\\KeuanganApiTest::test_api_crud_and_file_upload_storage_flow":0.191,"Tests\\Feature\\KeuanganApiTest::test_web_routes_return_ok":0.1}}
